@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+
+<style>
+body{
+ margin:0;
+ padding:0;
+ height:100vh;
+ background: linear-gradient(#00111f,#003366,#004d80);
+ color:white;
+ text-align:center;
+ font-family: Arial, Helvetica, sans-serif;
+ overflow:hidden;
+}
+
+/* ❄ Snow Effect */
+.snow{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:-1;                 /* 🔥 This fixes the button not clicking */
+ background-image:
+ radial-gradient(white 2px, transparent 2px),
+ radial-gradient(white 2px, transparent 2px);
+ background-size: 50px 50px;
+ animation: snow 5s linear infinite;
+ opacity:0.9;
+}
+
+@keyframes snow {
+ 0% { background-position: 0px 0px, 25px 25px; }
+ 100% { background-position: 0px 600px, 25px 625px; }
+}
+
+.card{
+ background:rgba(0,0,0,0.5);
+ padding:25px;
+ border-radius:15px;
+ width:85%;
+ max-width:400px;
+ margin:100px auto;
+}
+
+.btn{
+ margin-top:20px;
+ padding:12px 25px;
+ border-radius:30px;
+ background:#ff2e63;
+ color:white;
+ font-size:18px;
+ border:none;
+ cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow"></div>
+
+<div class="card">
+ <h1>🎄 Merry Christmas ❤️</h1>
+ <h2>My Dear</h2>
+ <p>You mean a lot to me…  
+ Here’s a special surprise 🎁</p>
+
+ <button class="btn" onclick="playSong()">🎶 Play Jingle Bells</button>
+</div>
+
+<audio id="song" src="https://www2.cs.uic.edu/~i101/SoundFiles/JingleBells.mp3"></audio>
+
+<script>
+function playSong(){
+ document.getElementById("song").play();
+}
+</script>
+
+</body>
+</html>
